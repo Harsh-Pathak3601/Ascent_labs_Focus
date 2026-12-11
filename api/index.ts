@@ -12,5 +12,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
   });
 
-  await routeApiRequest(req, res, url.pathname);
+  const rewrittenPath = req.query.__path;
+  const subPath = Array.isArray(rewrittenPath) ? rewrittenPath[0] : rewrittenPath;
+  const pathname = subPath
+    ? `/api/${subPath.replace(/^\/+/, '')}`
+    : url.pathname;
+
+  await routeApiRequest(req, res, pathname);
 }

@@ -11,14 +11,27 @@ export const apiClient = axios.create({
   timeout: 15000,
 });
 
+function extractErrorMessage(error) {
+  const data = error?.response?.data;
+  if (typeof data === 'string' && data.trim()) {
+    return data;
+  }
+  if (typeof data?.error === 'string') {
+    return data.error;
+  }
+  if (typeof data?.error?.message === 'string') {
+    return data.error.message;
+  }
+  if (typeof data?.message === 'string') {
+    return data.message;
+  }
+  if (typeof error?.message === 'string') {
+    return error.message;
+  }
+  return 'An unexpected network error occurred.';
+}
+
 apiClient.interceptors.response.use(
   (response) => response,
-  (error) => {
-    const message =
-      error?.response?.data?.error ||
-      error?.response?.data?.message ||
-      error?.message ||
-      'An unexpected network error occurred.';
-    return Promise.reject(new Error(message));
-  }
+  (error) => Promise.reject(new Error(extractErrorMessage(error)))
 );
