@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { connectToDatabase } from '../../server/config/database';
-import { requireAuth } from '../../server/middleware/auth';
-import { User } from '../../server/models/User';
-import { handleServerError, sendError, sendSuccess } from '../../server/utils/http';
+import { connectToDatabase } from '../../config/database';
+import { requireAuth } from '../../middleware/auth';
+import { User } from '../../models/User';
+import { handleServerError, sendError, sendSuccess } from '../../utils/http';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {

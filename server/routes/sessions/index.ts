@@ -1,14 +1,14 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { connectToDatabase } from '../../server/config/database';
-import { requireAuth } from '../../server/middleware/auth';
-import { StudySession } from '../../server/models/StudySession';
+import { connectToDatabase } from '../../config/database';
+import { requireAuth } from '../../middleware/auth';
+import { StudySession } from '../../models/StudySession';
 import {
   handleServerError,
   parseBody,
   sendError,
   sendSuccess,
-} from '../../server/utils/http';
+} from '../../utils/http';
 
 const createSessionSchema = z.object({
   subjectId: z.string().trim().optional().default(''),

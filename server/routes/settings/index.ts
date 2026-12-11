@@ -1,14 +1,14 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { connectToDatabase } from '../../server/config/database';
-import { requireAuth } from '../../server/middleware/auth';
-import { UserSettings } from '../../server/models/UserSettings';
+import { connectToDatabase } from '../../config/database';
+import { requireAuth } from '../../middleware/auth';
+import { UserSettings } from '../../models/UserSettings';
 import {
   handleServerError,
   parseBody,
   sendError,
   sendSuccess,
-} from '../../server/utils/http';
+} from '../../utils/http';
 
 const updateSettingsSchema = z.object({
   focusDuration: z.number().int().min(1).max(120).optional(),

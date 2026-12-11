@@ -1,15 +1,15 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
-import { connectToDatabase } from '../../server/config/database';
-import { setAuthCookie, signSessionToken } from '../../server/middleware/auth';
-import { User } from '../../server/models/User';
+import { connectToDatabase } from '../../config/database';
+import { setAuthCookie, signSessionToken } from '../../middleware/auth';
+import { User } from '../../models/User';
 import {
   handleServerError,
   parseBody,
   sendError,
   sendSuccess,
-} from '../../server/utils/http';
+} from '../../utils/http';
 
 const loginSchema = z.object({
   email: z.string().trim().email('Please enter a valid email address.'),

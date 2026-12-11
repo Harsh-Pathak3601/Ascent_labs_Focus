@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { connectToDatabase } from '../../server/config/database';
-import { requireAuth } from '../../server/middleware/auth';
-import { Task } from '../../server/models/Task';
+import { connectToDatabase } from '../../config/database';
+import { requireAuth } from '../../middleware/auth';
+import { Task } from '../../models/Task';
 import {
   getQueryParam,
   handleServerError,
@@ -10,7 +10,7 @@ import {
   parseBody,
   sendError,
   sendSuccess,
-} from '../../server/utils/http';
+} from '../../utils/http';
 
 const updateTaskSchema = z.object({
   title: z.string().trim().min(1).max(120).optional(),

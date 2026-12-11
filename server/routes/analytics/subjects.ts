@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { connectToDatabase } from '../../server/config/database';
-import { requireAuth } from '../../server/middleware/auth';
-import { StudySession } from '../../server/models/StudySession';
-import { Subject } from '../../server/models/Subject';
-import { handleServerError, sendError, sendSuccess } from '../../server/utils/http';
+import { connectToDatabase } from '../../config/database';
+import { requireAuth } from '../../middleware/auth';
+import { StudySession } from '../../models/StudySession';
+import { Subject } from '../../models/Subject';
+import { handleServerError, sendError, sendSuccess } from '../../utils/http';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {

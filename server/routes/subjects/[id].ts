@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { connectToDatabase } from '../../server/config/database';
-import { requireAuth } from '../../server/middleware/auth';
-import { Subject } from '../../server/models/Subject';
+import { connectToDatabase } from '../../config/database';
+import { requireAuth } from '../../middleware/auth';
+import { Subject } from '../../models/Subject';
 import {
   getQueryParam,
   handleServerError,
@@ -10,7 +10,7 @@ import {
   parseBody,
   sendError,
   sendSuccess,
-} from '../../server/utils/http';
+} from '../../utils/http';
 
 const updateSubjectSchema = z.object({
   name: z.string().trim().min(1).max(80).optional(),

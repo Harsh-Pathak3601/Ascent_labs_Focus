@@ -1,16 +1,16 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
-import { connectToDatabase } from '../../server/config/database';
-import { setAuthCookie, signSessionToken } from '../../server/middleware/auth';
-import { User } from '../../server/models/User';
-import { UserSettings } from '../../server/models/UserSettings';
+import { connectToDatabase } from '../../config/database';
+import { setAuthCookie, signSessionToken } from '../../middleware/auth';
+import { User } from '../../models/User';
+import { UserSettings } from '../../models/UserSettings';
 import {
   handleServerError,
   parseBody,
   sendError,
   sendSuccess,
-} from '../../server/utils/http';
+} from '../../utils/http';
 
 const registerSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters.').max(80),

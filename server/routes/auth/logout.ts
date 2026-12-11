@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { clearAuthCookie } from '../../server/middleware/auth';
-import { sendError, sendSuccess } from '../../server/utils/http';
+import { clearAuthCookie } from '../../middleware/auth';
+import { sendError, sendSuccess } from '../../utils/http';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {

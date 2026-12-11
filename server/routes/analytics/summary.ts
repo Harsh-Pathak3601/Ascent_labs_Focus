@@ -1,15 +1,15 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { connectToDatabase } from '../../server/config/database';
-import { requireAuth } from '../../server/middleware/auth';
-import { StudySession } from '../../server/models/StudySession';
-import { UserSettings } from '../../server/models/UserSettings';
-import { getUserStartOfToday, parseTzOffset } from '../../server/utils/date';
+import { connectToDatabase } from '../../config/database';
+import { requireAuth } from '../../middleware/auth';
+import { StudySession } from '../../models/StudySession';
+import { UserSettings } from '../../models/UserSettings';
+import { getUserStartOfToday, parseTzOffset } from '../../utils/date';
 import {
   getQueryParam,
   handleServerError,
   sendError,
   sendSuccess,
-} from '../../server/utils/http';
+} from '../../utils/http';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
